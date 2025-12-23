@@ -74,14 +74,6 @@ const GamePanel = ({
                     <span className="btn-icon">♟</span>
                     New Game
                 </button>
-                <button
-                    className="btn-secondary"
-                    onClick={onUndo}
-                    disabled={moveHistory.length === 0 || isAIThinking}
-                >
-                    <span className="btn-icon">↩</span>
-                    Undo Move
-                </button>
             </div>
 
             {/* Captured Pieces */}

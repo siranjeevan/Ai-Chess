@@ -1,31 +1,74 @@
 // AI Service for Chess - Uses Google Generative AI SDK
 // Optimized: Single API call returns move + feedback in JSON format
+// Security: API key loaded from environment variable only
 
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { incrementApiCalls, getApiStats } from './voiceCoach';
 
-// Get API key from environment variable
+// Get API key from environment variable (SECURE)
 const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
-const genAI = new GoogleGenerativeAI(API_KEY);
 
-// Model candidates to try in order
+// Validate API key exists
+if (!API_KEY || API_KEY === 'your_gemini_api_key_here') {
+    console.error('❌ GEMINI API KEY NOT CONFIGURED!');
+    console.error('   1. Copy .env.example to .env');
+    console.error('   2. Add your API key from: https://aistudio.google.com/apikey');
+    console.error('   3. Restart the dev server');
+}
+
+const genAI = API_KEY ? new GoogleGenerativeAI(API_KEY) : null;
+
+// Model candidates to try in order (multiple models to avoid rate limits)
 export const MODEL_CANDIDATES = [
     "gemini-2.5-flash",
-    "gemini-2.5-pro",
     "gemini-2.0-flash",
     "gemini-1.5-flash",
+    "gemini-1.5-pro",
 ];
+
+// Track rate-limited models
+const rateLimitedModels = new Map(); // modelName -> retryAfterTime
 
 // Cache for working model
 let workingModel = null;
 let workingModelName = null;
 
-// Get working model by trying candidates
+// Check if model is rate limited
+const isModelRateLimited = (modelName) => {
+    const retryTime = rateLimitedModels.get(modelName);
+    if (!retryTime) return false;
+    if (Date.now() > retryTime) {
+        rateLimitedModels.delete(modelName);
+        return false;
+    }
+    return true;
+};
+
+// Mark model as rate limited
+const markRateLimited = (modelName, retryAfterSeconds = 60) => {
+    rateLimitedModels.set(modelName, Date.now() + (retryAfterSeconds * 1000));
+    console.log(`⏳ Model ${modelName} rate limited for ${retryAfterSeconds}s`);
+};
+
+// Clear cached model (force re-selection)
+export const clearModelCache = () => {
+    workingModel = null;
+    workingModelName = null;
+};
+
+// Get working model by trying candidates (skips rate-limited ones)
 export async function getWorkingModel(candidates = MODEL_CANDIDATES) {
-    // Return cached model if available
-    if (workingModel) {
+    // Check if cached model is still valid
+    if (workingModel && !isModelRateLimited(workingModelName)) {
         console.log(`🤖 Using cached model: ${workingModelName}`);
         return workingModel;
+    }
+
+    // Clear cache if current model is rate limited
+    if (workingModel && isModelRateLimited(workingModelName)) {
+        console.log(`⚠️ Cached model ${workingModelName} is rate limited, finding alternative...`);
+        workingModel = null;
+        workingModelName = null;
     }
 
     console.log('═══════════════════════════════════════════════════');
@@ -35,6 +78,12 @@ export async function getWorkingModel(candidates = MODEL_CANDIDATES) {
     let lastException = null;
 
     for (const modelName of candidates) {
+        // Skip rate-limited models
+        if (isModelRateLimited(modelName)) {
+            console.log(`   ⏳ Skipping ${modelName} (rate limited)`);
+            continue;
+        }
+
         console.log(`   Trying model: ${modelName}...`);
         try {
             const model = genAI.getGenerativeModel({ model: modelName });
@@ -52,11 +101,15 @@ export async function getWorkingModel(candidates = MODEL_CANDIDATES) {
             }
         } catch (e) {
             console.log(`   ❌ Failed to use model '${modelName}': ${e.message}`);
+            // Check for rate limit error (429)
+            if (e.message.includes('429') || e.message.includes('quota')) {
+                markRateLimited(modelName, 60);
+            }
             lastException = e;
         }
     }
 
-    throw new Error(`None of the candidate models worked. Last error: ${lastException?.message}`);
+    throw new Error(`All models are rate limited or unavailable. Please wait a minute and try again.`);
 }
 
 // Convert board state to a readable format for Gemini

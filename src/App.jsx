@@ -66,13 +66,12 @@ function App() {
               modelName={getModelName()}
             />
 
-            {/* Voice Toggle */}
+            {/* Voice Toggle Switch */}
             <button
               className={`voice-toggle ${voiceEnabled ? 'active' : ''}`}
               onClick={toggleVoice}
-              title={voiceEnabled ? 'Mute Voice' : 'Enable Voice'}
+              aria-label={voiceEnabled ? 'Mute Voice' : 'Enable Voice'}
             >
-              {voiceEnabled ? '🔊' : '🔇'}
               <span>{voiceEnabled ? 'Voice On' : 'Voice Off'}</span>
             </button>
 

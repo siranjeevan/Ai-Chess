@@ -1,16 +1,83 @@
-# React + Vite
+# Chess AI - Play Against Gemini
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern chess game where you play against Google's Gemini AI. Features a beautiful UI with voice coaching and game analysis.
 
-Currently, two official plugins are available:
+## 🔒 Security
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Your API key is protected:**
+- ✅ Stored in `.env` file (never committed to git)
+- ✅ `.gitignore` blocks `.env` from version control
+- ✅ Only accessed via `import.meta.env` at runtime
 
-## React Compiler
+## 🚀 Quick Start
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Clone and install:**
+   ```bash
+   npm install
+   ```
 
-## Expanding the ESLint configuration
+2. **Configure API key:**
+   ```bash
+   cp .env.example .env
+   # Edit .env and add your Gemini API key
+   # Get key at: https://aistudio.google.com/apikey
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+3. **Run:**
+   ```bash
+   npm run dev
+   ```
+
+## 🎮 Features
+
+- ♟️ Play as White against Gemini AI (Black)
+- 🤖 AI Avatar with thinking animations
+- 🔊 Voice coaching and feedback (toggle on/off)
+- 📊 Game analysis when you lose
+- 💡 Tips to improve your chess
+- 🏆 Checkmate detection
+
+## 📁 Project Structure
+
+```
+src/
+├── components/
+│   ├── AIAvatar/      # AI character display
+│   ├── ChessBoard/    # Game board UI
+│   ├── GamePanel/     # Controls & move history
+│   └── Layout/        # Header & layout
+├── hooks/
+│   └── useChessGame   # Game state management
+├── services/
+│   ├── aiService      # Gemini API integration
+│   └── voiceCoach     # Speech synthesis
+├── styles/
+│   └── design-system  # CSS variables & animations
+└── utils/
+    ├── chessLogic     # Move validation
+    └── constants      # Piece definitions
+```
+
+## 🔑 Environment Variables
+
+| Variable | Description |
+|----------|-------------|
+| `VITE_GEMINI_API_KEY` | Your Gemini API key (required) |
+
+## ⚠️ Rate Limits
+
+Free tier: 20 requests/day per model. The app automatically rotates through 4 models to maximize usage (~80 requests/day).
+
+## 📚 Documentation
+
+| Document | Description |
+|----------|-------------|
+| [Requirements](docs/REQUIREMENTS.md) | Functional & non-functional requirements |
+| [Architecture](docs/ARCHITECTURE.md) | System design & data flow |
+| [API](docs/API.md) | Gemini API integration |
+| [Components](docs/COMPONENTS.md) | UI component reference |
+| [Setup](docs/SETUP.md) | Installation & troubleshooting |
+
+## 📝 License
+
+MIT

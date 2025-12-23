@@ -38,22 +38,16 @@ const useChessGame = () => {
     const aiMoveInProgress = useRef(false);
     const voiceInitialized = useRef(false);
 
-    // Initialize voices on mount
+    // Initialize voices on mount (but don't speak until user interacts)
     useEffect(() => {
         if (!voiceInitialized.current) {
             voiceInitialized.current = true;
             initVoices().then(() => {
-                console.log('🔊 Voice coach initialized');
-                // Give opening tips after a delay
-                setTimeout(() => {
-                    if (voiceEnabled) {
-                        giveOpeningTips();
-                    }
-                }, 1500);
+                console.log('🔊 Voice coach ready (will speak after your first move)');
             });
             resetStats();
         }
-    }, [voiceEnabled]);
+    }, []);
 
     // Get last move notation for AI context
     const getLastMoveNotation = useCallback(() => {

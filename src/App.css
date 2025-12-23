@@ -1,0 +1,237 @@
+/* =====================================================
+   CHESS AI - APP STYLES
+   Additional app-level styling
+   ===================================================== */
+
+.app {
+  min-height: 100vh;
+  background: var(--color-midnight);
+  overflow-x: hidden;
+}
+
+/* Background subtle pattern */
+.app::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(212, 113, 74, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(212, 165, 116, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure content is above background */
+.app>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===========================================
+   GAME CONTAINER - Main Layout
+   AI Panel | Chess Board | Game Panel
+   =========================================== */
+.game-container {
+  display: flex;
+  gap: var(--space-5);
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--space-4);
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fade-in-up 0.6s ease-out;
+}
+
+/* ===========================================
+   AI PANEL - Left Side
+   =========================================== */
+.ai-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 220px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 20px;
+}
+
+/* Voice Toggle Button */
+.voice-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: rgba(26, 26, 26, 0.9);
+  border: 1px solid rgba(212, 113, 74, 0.3);
+  border-radius: var(--radius-lg);
+  color: var(--cream-white);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.voice-toggle:hover {
+  background: rgba(212, 113, 74, 0.2);
+  border-color: var(--claude-coral);
+}
+
+.voice-toggle.active {
+  background: rgba(212, 113, 74, 0.15);
+  border-color: var(--claude-coral);
+  box-shadow: 0 0 15px rgba(212, 113, 74, 0.2);
+}
+
+/* AI Tip Box */
+.ai-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: linear-gradient(145deg,
+      rgba(212, 165, 116, 0.12),
+      rgba(212, 113, 74, 0.08));
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(212, 165, 116, 0.25);
+  animation: tip-appear 0.4s ease-out;
+}
+
+@keyframes tip-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tip-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.tip-text {
+  font-size: 0.8rem;
+  color: var(--cream-white);
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+/* ===========================================
+   GAME ANALYSIS - When player loses
+   =========================================== */
+.ai-analysis {
+  background: linear-gradient(145deg,
+      rgba(212, 113, 74, 0.15),
+      rgba(212, 113, 74, 0.08));
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(212, 113, 74, 0.3);
+  padding: var(--space-3);
+  animation: fade-in 0.4s ease-out;
+}
+
+.analysis-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cream-white);
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.analysis-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+}
+
+.analysis-item:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.analysis-icon {
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.analysis-text {
+  font-size: 0.8rem;
+  color: var(--cream-white);
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================================
+   RESPONSIVE LAYOUT
+   =========================================== */
+
+/* Tablet - Stack AI panel above board */
+@media (max-width: 1100px) {
+  .game-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  .ai-panel {
+    width: 100%;
+    max-width: 500px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: static;
+    order: -1;
+  }
+
+  .ai-panel>* {
+    flex: 1 1 auto;
+    min-width: 180px;
+    max-width: 220px;
+  }
+}
+
+/* Mobile - Full width stacking */
+@media (max-width: 768px) {
+  .game-container {
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-3);
+    gap: var(--space-3);
+  }
+
+  .ai-panel {
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .ai-panel>* {
+    max-width: 280px;
+    width: 100%;
+  }
+
+  .voice-toggle {
+    width: 100%;
+    max-width: 280px;
+  }
+}

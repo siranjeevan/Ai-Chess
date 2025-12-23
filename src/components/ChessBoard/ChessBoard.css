@@ -1,0 +1,273 @@
+/* =====================================================
+   CHESS BOARD STYLES
+   Premium luxury design with dancing animations
+   ===================================================== */
+
+/* Board Wrapper */
+.chess-board-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-lg);
+}
+
+/* Board Container with Glow Effect */
+.chess-board-container {
+    position: relative;
+    border-radius: var(--radius-lg);
+    padding: 12px;
+    background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 100%);
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Decorative Glow behind board */
+.board-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(ellipse at center,
+            var(--color-terracotta-glow) 0%,
+            transparent 70%);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: -1;
+    animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Main Board Grid */
+.chess-board {
+    display: grid;
+    grid-template-rows: repeat(8, 1fr);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow:
+        0 0 0 2px rgba(212, 113, 74, 0.2),
+        inset 0 0 30px rgba(0, 0, 0, 0.3);
+}
+
+.board-row {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+}
+
+/* ----------------------
+   Square Styles
+   ---------------------- */
+.square {
+    width: clamp(40px, 10vw, 70px);
+    height: clamp(40px, 10vw, 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.square.light {
+    background: linear-gradient(135deg, #F5F0E8 0%, #EDE8E0 100%);
+}
+
+.square.dark {
+    background: linear-gradient(135deg, #8B6F5C 0%, #7A5F4D 100%);
+}
+
+/* Hover effect */
+.square:hover {
+    filter: brightness(1.1);
+}
+
+.square:hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(212, 113, 74, 0.15);
+    pointer-events: none;
+}
+
+/* Selected square */
+.square.selected {
+    background: var(--board-selected) !important;
+    box-shadow: inset 0 0 20px rgba(212, 113, 74, 0.5);
+}
+
+.square.selected::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--color-coral);
+    border-radius: 2px;
+    animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* Last move highlight */
+.square.last-move {
+    background: rgba(212, 165, 116, 0.35) !important;
+}
+
+/* Valid move indicator */
+.square.valid-move {
+    cursor: pointer;
+}
+
+.move-indicator {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.move-dot {
+    width: 25%;
+    height: 25%;
+    border-radius: 50%;
+    background: var(--board-valid-move);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    animation: dot-pulse 2s ease-in-out infinite;
+}
+
+/* Capture indicator (ring around capturable pieces) */
+.capture-indicator {
+    position: absolute;
+    inset: 4px;
+    border: 4px solid var(--board-valid-move);
+    border-radius: 50%;
+    animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* Coordinate labels */
+.coord-rank,
+.coord-file {
+    position: absolute;
+    font-size: 0.65rem;
+    font-weight: 600;
+    font-family: var(--font-primary);
+    opacity: 0.6;
+    pointer-events: none;
+    user-select: none;
+}
+
+.coord-rank {
+    top: 2px;
+    left: 4px;
+}
+
+.coord-file {
+    bottom: 2px;
+    right: 4px;
+}
+
+.square.light .coord-rank,
+.square.light .coord-file {
+    color: #7A5F4D;
+}
+
+.square.dark .coord-rank,
+.square.dark .coord-file {
+    color: #E8DFD5;
+}
+
+/* ----------------------
+   Piece Styles
+   ---------------------- */
+.piece {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    height: 90%;
+    cursor: grab;
+    transition: all var(--transition-base);
+    z-index: 10;
+}
+
+.piece:active {
+    cursor: grabbing;
+}
+
+.piece-symbol {
+    font-size: clamp(1.8rem, 6vw, 3.5rem);
+    line-height: 1;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+    transition: all var(--transition-base);
+}
+
+/* White pieces */
+.piece.white .piece-symbol {
+    color: #FFFEF9;
+    text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.4),
+        0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Black pieces */
+.piece.black .piece-symbol {
+    color: #1A1A1A;
+    text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.2),
+        0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Piece hover */
+.square:hover .piece {
+    transform: scale(1.08) translateY(-2px);
+}
+
+.square:hover .piece-symbol {
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+/* Selected piece */
+.piece.selected {
+    animation: float 2s ease-in-out infinite;
+}
+
+.piece.selected .piece-symbol {
+    filter:
+        drop-shadow(0 0 15px var(--color-terracotta-glow)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+/* ----------------------
+   Responsive Adjustments
+   ---------------------- */
+@media (max-width: 480px) {
+    .chess-board-container {
+        padding: 8px;
+    }
+
+    .square {
+        width: clamp(36px, 11vw, 45px);
+        height: clamp(36px, 11vw, 45px);
+    }
+
+    .piece-symbol {
+        font-size: clamp(1.5rem, 8vw, 2rem);
+    }
+
+    .coord-rank,
+    .coord-file {
+        font-size: 0.5rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .square {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .square {
+        width: 70px;
+        height: 70px;
+    }
+}

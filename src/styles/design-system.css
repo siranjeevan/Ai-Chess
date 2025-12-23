@@ -1,0 +1,298 @@
+/* =====================================================
+   CHESS AI - LUXURY DESIGN SYSTEM
+   Claude-inspired color palette with dancing animations
+   ===================================================== */
+
+/* ----------------------
+   CSS Custom Properties
+   ---------------------- */
+:root {
+  /* Primary Colors - Claude Inspired */
+  --color-coral: #D4714A;
+  --color-coral-light: #E89A7A;
+  --color-coral-dark: #B85A35;
+  --color-terracotta: #E07B50;
+  --color-terracotta-glow: rgba(224, 123, 80, 0.4);
+  
+  /* Neutrals */
+  --color-midnight: #0D0D0D;
+  --color-charcoal: #1A1A1A;
+  --color-charcoal-light: #2A2A2A;
+  --color-slate: #3A3A3A;
+  
+  /* Light Tones */
+  --color-cream: #F5F0E8;
+  --color-pearl: #FAF8F5;
+  --color-ivory: #FFFEF9;
+  
+  /* Accent Colors */
+  --color-gold: #D4A574;
+  --color-gold-glow: rgba(212, 165, 116, 0.5);
+  --color-amber: #E8B87C;
+  
+  /* Board Colors */
+  --board-light: #F5F0E8;
+  --board-dark: #8B6F5C;
+  --board-highlight: rgba(212, 113, 74, 0.4);
+  --board-valid-move: rgba(212, 165, 116, 0.6);
+  --board-selected: rgba(224, 123, 80, 0.5);
+  
+  /* Shadows */
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 30px rgba(212, 113, 74, 0.3);
+  --shadow-piece: 0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-piece-hover: 0 8px 20px rgba(0, 0, 0, 0.5);
+  
+  /* Typography */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Outfit', var(--font-primary);
+  
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-bounce: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ----------------------
+   Keyframe Animations
+   ---------------------- */
+
+/* Soft pulsing glow for selected pieces */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--color-terracotta-glow),
+                0 0 40px var(--color-terracotta-glow);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--color-terracotta-glow),
+                0 0 60px var(--color-terracotta-glow);
+  }
+}
+
+/* Subtle floating animation for selected pieces */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1.05);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.08);
+  }
+}
+
+/* Dancing piece animation */
+@keyframes dance {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+  75% {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+}
+
+/* Premium shimmer effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Bounce in entrance */
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Fade in up */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Rotate shine effect */
+@keyframes rotate-shine {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Valid move dot pulse */
+@keyframes dot-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Capture animation */
+@keyframes capture {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+/* Move piece glide */
+@keyframes glide {
+  0% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Gradient text animation */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ----------------------
+   Utility Classes
+   ---------------------- */
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-dance {
+  animation: dance 1.5s ease-in-out infinite;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.5s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out;
+}
+
+.animate-dot-pulse {
+  animation: dot-pulse 1.5s ease-in-out infinite;
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-coral) 0%, var(--color-gold) 50%, var(--color-terracotta) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* Premium button */
+.btn-premium {
+  background: linear-gradient(135deg, var(--color-coral) 0%, var(--color-terracotta) 100%);
+  color: white;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-family: var(--font-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 15px rgba(212, 113, 74, 0.3);
+}
+
+.btn-premium:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 113, 74, 0.4);
+}
+
+.btn-premium:active {
+  transform: translateY(0);
+}
+
+/* Secondary button */
+.btn-secondary {
+  background: var(--color-charcoal-light);
+  color: var(--color-pearl);
+  border: 1px solid var(--color-slate);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-family: var(--font-primary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.btn-secondary:hover {
+  background: var(--color-slate);
+  border-color: var(--color-coral);
+}

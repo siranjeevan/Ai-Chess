@@ -1,29 +1,54 @@
 // AI Service for Chess - Uses Google Generative AI SDK
 // Optimized: Single API call returns move + feedback in JSON format
-// Security: API key loaded from environment variable only
+// Security: API key loaded from localStorage (user provides on first use)
 
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { incrementApiCalls, getApiStats } from './voiceCoach';
 
-// Get API key from environment variable (SECURE)
-const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
+// Get API key from localStorage (user provides on first use)
+const getApiKey = () => {
+    return localStorage.getItem('gemini_api_key') || import.meta.env.VITE_GEMINI_API_KEY;
+};
 
-// Validate API key exists
-if (!API_KEY || API_KEY === 'your_gemini_api_key_here') {
-    console.error('❌ GEMINI API KEY NOT CONFIGURED!');
-    console.error('   1. Copy .env.example to .env');
-    console.error('   2. Add your API key from: https://aistudio.google.com/apikey');
-    console.error('   3. Restart the dev server');
-}
+// Set API key to localStorage
+export const setApiKey = (key) => {
+    localStorage.setItem('gemini_api_key', key);
+    // Clear cached model to use new key
+    clearModelCache();
+    // Reinitialize genAI
+    initializeGenAI();
+};
 
-const genAI = API_KEY ? new GoogleGenerativeAI(API_KEY) : null;
+// Check if API key is configured
+export const hasApiKey = () => {
+    const key = getApiKey();
+    return key && key !== 'your_gemini_api_key_here';
+};
 
-// Model candidates to try in order (multiple models to avoid rate limits)
+// Clear API key (for logout/reset)
+export const clearApiKey = () => {
+    localStorage.removeItem('gemini_api_key');
+    clearModelCache();
+};
+
+let genAI = null;
+
+// Initialize GenAI with current API key
+const initializeGenAI = () => {
+    const apiKey = getApiKey();
+    if (apiKey && apiKey !== 'your_gemini_api_key_here') {
+        genAI = new GoogleGenerativeAI(apiKey);
+    } else {
+        genAI = null;
+    }
+};
+
+// Initialize on module load
+initializeGenAI();
+
+// Model to use - gemini-2.5-flash only
 export const MODEL_CANDIDATES = [
     "gemini-2.5-flash",
-    "gemini-2.0-flash",
-    "gemini-1.5-flash",
-    "gemini-1.5-pro",
 ];
 
 // Track rate-limited models
@@ -333,4 +358,7 @@ export default {
     getWorkingModel,
     getModelName,
     MODEL_CANDIDATES,
+    hasApiKey,
+    setApiKey,
+    clearApiKey,
 };

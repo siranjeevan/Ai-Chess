@@ -1,15 +1,19 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { ChessBoard } from './components/ChessBoard';
 import { GamePanel } from './components/GamePanel';
 import { Header } from './components/Layout';
 import { AIAvatar } from './components/AIAvatar';
+import { ApiKeySetup } from './components/ApiKeySetup';
 import useChessGame from './hooks/useChessGame';
-import { getModelName } from './services/aiService';
+import { getModelName, hasApiKey, setApiKey, clearApiKey } from './services/aiService';
 import './styles/design-system.css';
 import './components/Layout/Layout.css';
 import './App.css';
 
 function App() {
+  // Check if API key is configured
+  const [isApiKeyConfigured, setIsApiKeyConfigured] = useState(hasApiKey());
+
   const {
     board,
     currentPlayer,
@@ -28,6 +32,18 @@ function App() {
     newGame,
     toggleVoice,
   } = useChessGame();
+
+  // Handle API key submission
+  const handleApiKeySubmit = (apiKey) => {
+    setApiKey(apiKey);
+    setIsApiKeyConfigured(true);
+  };
+
+  // Handle API key reset (for settings)
+  const handleResetApiKey = () => {
+    clearApiKey();
+    setIsApiKeyConfigured(false);
+  };
 
   // Get AI data from last move if it was AI's move
   const lastAIMove = moveHistory.length > 0
@@ -50,9 +66,14 @@ function App() {
     return "Your move, friend! Let's play! ♟️";
   };
 
+  // Show API Key Setup if not configured
+  if (!isApiKeyConfigured) {
+    return <ApiKeySetup onApiKeySubmit={handleApiKeySubmit} />;
+  }
+
   return (
     <div className="app">
-      <Header />
+      <Header onResetApiKey={handleResetApiKey} />
       <main className="app-main">
         <div className="game-container">
           {/* AI Avatar Panel */}
@@ -118,3 +139,4 @@ function App() {
 }
 
 export default App;
+
